@@ -25,7 +25,7 @@
 		<Title>Kitts Menu System</Title>
 		<Description>KittsMenuSystem is a framework that adds a complete ServerSpecific menu system for SCP Secret Laboratory using LabAPI.</Description>
 		<Authors>Kittscloud</Authors>
-		<Version>0.5.3</Version>
+		<Version>0.5.4</Version>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE</PackageLicenseFile>
@@ -54,13 +54,14 @@
     <ItemGroup>
 		<PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
 		<PackageReference Include="Lib.Harmony" Version="2.4.3" />
-		<PackageReference Include="Northwood.LabAPI" Version="1.1.7" />
-		<PackageReference Include="PolySharp" Version="1.16.0" PrivateAssets="all" />
+		<!-- <PackageReference Include="Northwood.LabAPI" Version="1.2.0" /> -->
+		<PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
     </ItemGroup>
 
     <!-- References -->
     <ItemGroup>
-		<Reference Include="Assembly-CSharp" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\Assembly-CSharp.dll" Publicize="true" />
+		<Reference Include="Northwood.SCPSL" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\Northwood.SCPSL.dll" Publicize="true" />
+		<Reference Include="LabApi" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\LabApi.dll" />
 		<Reference Include="Mirror" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\Mirror.dll" />
 		<Reference Include="Unity.TextMeshPro" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\Unity.TextMeshPro.dll" />
 		<Reference Include="UnityEngine.CoreModule" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\UnityEngine.CoreModule.dll" />
