@@ -1,5 +1,4 @@
-﻿using CommandSystem.Commands.Console;
-using KittsMenuSystem.Features.Settings;
+﻿using KittsMenuSystem.Features.Settings;
 using System;
 using System.Collections.Generic;
 using System.Linq;

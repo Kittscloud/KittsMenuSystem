@@ -1,5 +1,8 @@
 # KittsMenuSystem Changelog
 
+## Version 0.2.0-beta2
+- Fixed `Version` - Fixed version string.
+
 ## Version 0.6.0-beta1
 - Added `IsVisible` - Added visibility control for individual settings, defaults to `true`.
 - Added `GoBack` function - Goes back to the player's previously loaded menu.

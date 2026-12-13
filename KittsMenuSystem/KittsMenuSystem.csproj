@@ -25,9 +25,9 @@
 		<Title>Kitts Menu System</Title>
 		<Description>KittsMenuSystem is a framework that adds a complete ServerSpecific menu system for SCP Secret Laboratory using LabAPI.</Description>
 		<Authors>Kittscloud</Authors>
-		<Version>0.6.0-beta1</Version>
-		<FileVersion>0.6.0-beta1</FileVersion>
-		<PackageVersion>0.6.0-beta1</PackageVersion>
+		<Version>0.6.0-beta2</Version>
+		<FileVersion>0.6.0-beta2</FileVersion>
+		<PackageVersion>0.6.0-beta2</PackageVersion>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE</PackageLicenseFile>

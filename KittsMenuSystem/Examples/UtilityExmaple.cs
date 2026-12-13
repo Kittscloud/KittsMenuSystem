@@ -1,5 +1,4 @@
 ﻿using CustomPlayerEffects;
-using InventorySystem.Items.Usables.Scp330;
 using KittsMenuSystem.Features.Menus;
 using KittsMenuSystem.Features.Settings;
 using LabApi.Features.Wrappers;

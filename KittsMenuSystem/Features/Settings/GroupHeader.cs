@@ -1,4 +1,3 @@
-using CustomPlayerEffects;
 using System;
 using UserSettings.ServerSpecific;
 
