@@ -1,4 +1,5 @@
-﻿using KittsMenuSystem.Features.Settings;
+﻿using CommandSystem.Commands.Console;
+using KittsMenuSystem.Features.Settings;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,6 +33,11 @@ public abstract class Menu
     /// </summary>
     public virtual Type? ParentMenu { get; set; } = null;
 #nullable disable
+
+    /// <summary>
+    /// Should menu register automatically.
+    /// </summary>
+    public virtual bool AutoRegister { get; set; } = true;
 
     /// <summary>
     /// Gets in-built settings.
@@ -137,6 +143,8 @@ public abstract class Menu
         if (rebuildSettings)
             settings = RebuildSettings(hub);
 
+        settings = [.. settings.Where(s => s.IsVisible.Invoke(hub) ?? true)];
+
         Log.Debug("Menu.GetSettings", $"Got {settings.Count} settings for {hub.nicknameSync.DisplayName} in {Name} ({Id})");
 
         return settings;
@@ -232,7 +240,7 @@ public abstract class Menu
 
         if (!subMenus.IsEmpty())
         {
-            settings.Add(new GroupHeader("Sub Menu(s)"));
+            settings.Add(new GroupHeader(KittsMenuSystem.Config.Translation.SubMenuTitle.Label, hint: KittsMenuSystem.Config.Translation.SubMenuTitle.Hint));
             foreach (Menu subMenu in subMenus)
                 settings.Add(new Button(
                     string.Format(KittsMenuSystem.Config.Translation.OpenMenu.Label, subMenu.Name),

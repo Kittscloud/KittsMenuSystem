@@ -1,3 +1,5 @@
+using CustomPlayerEffects;
+using System;
 using UserSettings.ServerSpecific;
 
 namespace KittsMenuSystem.Features.Settings;
@@ -11,6 +13,7 @@ namespace KittsMenuSystem.Features.Settings;
 /// <param name="label">Label of <see cref="GroupHeader"/>.</param>
 /// <param name="reducedPadding">Is padding reduced.</param>
 /// <param name="hint">Hint of <see cref="GroupHeader"/>.</param>
-public class GroupHeader(string label, bool reducedPadding = false, string hint = null)
-    : BaseSetting(new SSGroupHeader(label, reducedPadding, hint))
+/// <param name="isVisible">Visibility of the setting.</param>
+public class GroupHeader(string label, bool reducedPadding = false, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+    : BaseSetting(new SSGroupHeader(label, reducedPadding, hint), isVisible)
 { }

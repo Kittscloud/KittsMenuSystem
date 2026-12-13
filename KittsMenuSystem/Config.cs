@@ -70,7 +70,7 @@ public class Translation
     /// Sub-menus title.
     /// </summary>
     [Description("Sub-menus title")]
-    public GroupHeaderConfig SubMenuTitle { get; set; } = new("Sub-Menus", null);
+    public GroupHeaderConfig SubMenuTitle { get; set; } = new("Sub Menu(s)", null);
 
     /// <summary>
     /// Error text shown wehn insufficient permission.

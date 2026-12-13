@@ -18,14 +18,25 @@ namespace KittsMenuSystem.Features.Settings;
 /// <param name="characterLimit">Sets <see cref="SSPlaintextSetting.CharacterLimit"/>.</param>
 /// <param name="contentType">Sets <see cref="SSPlaintextSetting.ContentType"/>.</param>
 /// <param name="hint">Hint of <see cref="SSPlaintextSetting"/>.</param>
-public class TextBox(int? id, string label, Action<ReferenceHub, string, SSPlaintextSetting> onChanged = null, string placeholder = "...", int characterLimit = 64, TMP_InputField.ContentType contentType = TMP_InputField.ContentType.Standard, string hint = null)
-    : BaseSetting(new SSPlaintextSetting(id ?? (label + nameof(TextBox)).GetStableHashCode(), label, placeholder, characterLimit, contentType, hint))
+/// <param name="isVisible">Visibility of the setting.</param>
+public class TextBox(int? id, string label, Action<ReferenceHub, string, SSPlaintextSetting> onChanged = null, string placeholder = "...", int characterLimit = 64, TMP_InputField.ContentType contentType = TMP_InputField.ContentType.Standard, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+    : BaseSetting(new SSPlaintextSetting(id ?? (label + nameof(TextBox)).GetStableHashCode(), label, placeholder, characterLimit, contentType, hint), isVisible)
 {
     /// <summary>
     /// Initialize new <see cref="TextBox"/> setting (automatic id) with base <see cref="SSPlaintextSetting"/> that calls <see cref="Action"/> when changed.
     /// </summary>
-    public TextBox(string label, Action<ReferenceHub, string, SSPlaintextSetting> onChanged = null, string placeholder = "...", int characterLimit = 64, TMP_InputField.ContentType contentType = TMP_InputField.ContentType.Standard, string hint = null)
-        : this(null, label, onChanged, placeholder, characterLimit, contentType, hint) { }
+    /// <remarks>
+    /// Initialize new <see cref="TextBox"/>.
+    /// </remarks>
+    /// <param name="label">Label of <see cref="SSPlaintextSetting"/>.</param>
+    /// <param name="onChanged">Triggers <see cref="Action"/> when <see cref="SSPlaintextSetting"/> changed.</param>
+    /// <param name="placeholder"><see cref="SSPlaintextSetting.Placeholder"/> shown if content is empty.</param>
+    /// <param name="characterLimit">Sets <see cref="SSPlaintextSetting.CharacterLimit"/>.</param>
+    /// <param name="contentType">Sets <see cref="SSPlaintextSetting.ContentType"/>.</param>
+    /// <param name="hint">Hint of <see cref="SSPlaintextSetting"/>.</param>
+    /// <param name="isVisible">Visibility of the setting.</param>
+    public TextBox(string label, Action<ReferenceHub, string, SSPlaintextSetting> onChanged = null, string placeholder = "...", int characterLimit = 64, TMP_InputField.ContentType contentType = TMP_InputField.ContentType.Standard, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+        : this(null, label, onChanged, placeholder, characterLimit, contentType, hint, isVisible) { }
 
     /// <summary>
     /// Method called when value changed: <br></br>

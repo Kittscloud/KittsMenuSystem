@@ -1,4 +1,5 @@
 ﻿using CustomPlayerEffects;
+using InventorySystem.Items.Usables.Scp330;
 using KittsMenuSystem.Features.Menus;
 using KittsMenuSystem.Features.Settings;
 using LabApi.Features.Wrappers;
@@ -44,9 +45,11 @@ internal class UtilityExmaple : Menu
             new Button("Reload Menu", "Reload", (h, _) => ReloadFor(h)),
 
             new GroupHeader("Abilities"),
+            // This ABButton demonstrates the use of IsVsibile dependency
+            new ABButton(1, "Enable Speed Boost", "Enable", "Disable", hint: "This setting will hide the Speed Boost section"),
             new Keybind("Speed Boost (Human-only)", (h, isPressed, _) =>
             {
-                bool toggleMode = h.GetSetting<UtilityExmaple, SSTwoButtonsSetting>(1).SyncIsB;
+                bool toggleMode = h.GetSetting<UtilityExmaple, SSTwoButtonsSetting>(2).SyncIsB;
 
                 if (toggleMode)
                 {
@@ -55,8 +58,8 @@ internal class UtilityExmaple : Menu
                 }
                 else
                     SetSpeedBoost(h, isPressed);
-            }, KeyCode.Y, hint: "Increase your speed by draining your health."),
-            new ABButton(1, "Speed Boost - Activation Mode", "Hold", "Toggle"),
+            }, KeyCode.Y, hint: "Increase your speed by draining your health.", isVisible: (h) => h.GetSetting<UtilityExmaple, SSTwoButtonsSetting>(1).SyncIsA == true),
+            new ABButton(2, "Speed Boost - Activation Mode", "Hold", "Toggle", isVisible: (h) => h.GetSetting<UtilityExmaple, SSTwoButtonsSetting>(1).SyncIsA == true),
 
             // Settings do not need to set the SettingId, you only need SettingIds if you are trying to use GetSetting or TryGetSetting
             // If you do not set the SettingId then a random integer will be used as the SettingId
@@ -92,20 +95,20 @@ internal class UtilityExmaple : Menu
             // If you modify AddedSettings in a menu, you must reload the menu for changes to appear.
             // You can also insert a setting after a specific setting ID by setting TargetId.
             // If TargetId is null, the setting is added to the end (as shown above).
-            new Button("Add etting Below Speed Boost AB Button in this Menu", "Add Setting", (h, _) => {
-                AddedSettings.Add(new(1, new TextArea("This was added from this menu")));
+            new Button("Add a setting Below Speed Boost AB Button in this Menu", "Add Setting", (h, _) => {
+                AddedSettings.Add(new(3, new TextArea("This was added from this menu")));
                 ReloadFor(h); // Must do to update menu
             }),
 
             // This section shows you how you can use all sorts of settings and features together to make one whole feature of your own
             new GroupHeader("Spawning Light Source"),
-            new Slider(2, "Intensity", 0, 100, (h, _, _) => ReloadColorInfoForUser(h), 1, valueToStringFormat: "0.00", finalDisplayFormat: "x{0}"),
-            new Slider(3, "Range", 0, 100, null, 10, valueToStringFormat: "0.00", finalDisplayFormat: "x{0}"),
-            new Dropdown(4, "Color", [.. _presets.Select(x => x.Name)], (h, _, _) => ReloadColorInfoForUser(h)),
+            new Slider(4, "Intensity", 0, 100, (h, _, _) => ReloadColorInfoForUser(h), 1, valueToStringFormat: "0.00", finalDisplayFormat: "x{0}"),
+            new Slider(5, "Range", 0, 100, null, 10, valueToStringFormat: "0.00", finalDisplayFormat: "x{0}"),
+            new Dropdown(6, "Color", [.. _presets.Select(x => x.Name)], (h, _, _) => ReloadColorInfoForUser(h)),
             _selectedColorTextArea,
-            new Dropdown(6, "Shadows Type", [.. _shadowsType.Select(x => x.ToString())]),
-            new Slider(7, "Shadow Strength", 0, 100),
-            new Dropdown(8, "Light Type", [.. _lightType.Select(x => x.ToString())]),
+            new Dropdown(7, "Shadows Type", [.. _shadowsType.Select(x => x.ToString())]),
+            new Slider(8, "Shadow Strength", 0, 100),
+            new Dropdown(9, "Light Type", [.. _lightType.Select(x => x.ToString())]),
             new Button("Confirm Spawning", "Spawn", (h, _) => Spawn(h))
 
         ];
@@ -149,7 +152,7 @@ internal class UtilityExmaple : Menu
 
     private void ReloadColorInfoForUser(ReferenceHub hub) => (_selectedColorTextArea.Base as SSTextArea).SendTextUpdate(GetColorInfoForUser(hub), false, receiveFilter: (h) => h == hub);
     public string GetColorInfoForUser(ReferenceHub hub) => "Selected color: <color=" + GetColorInfo(hub).ToHex() + ">███████████</color>";
-    private Color GetColorInfo(ReferenceHub hub) => _presets[hub.GetSetting<UtilityExmaple, SSDropdownSetting>(4).SyncSelectionIndexRaw].Color;
+    private Color GetColorInfo(ReferenceHub hub) => _presets[hub.GetSetting<UtilityExmaple, SSDropdownSetting>(6).SyncSelectionIndexRaw].Color;
 
     private void Spawn(ReferenceHub hub)
     {
@@ -157,12 +160,12 @@ internal class UtilityExmaple : Menu
         if (toy == null)
             return;
 
-        toy.Intensity = hub.GetSetting<UtilityExmaple, SSSliderSetting>(2).SyncFloatValue;
-        toy.Range = hub.GetSetting<UtilityExmaple, SSSliderSetting>(3).SyncFloatValue;
+        toy.Intensity = hub.GetSetting<UtilityExmaple, SSSliderSetting>(4).SyncFloatValue;
+        toy.Range = hub.GetSetting<UtilityExmaple, SSSliderSetting>(5).SyncFloatValue;
         toy.Color = GetColorInfo(hub);
-        toy.ShadowType = _shadowsType[hub.GetSetting<UtilityExmaple, SSDropdownSetting>(6).SyncSelectionIndexRaw];
-        toy.ShadowStrength = hub.GetSetting<UtilityExmaple, SSSliderSetting>(7).SyncFloatValue;
-        toy.Type = _lightType[hub.GetSetting<UtilityExmaple, SSDropdownSetting>(8).SyncSelectionIndexRaw];
+        toy.ShadowType = _shadowsType[hub.GetSetting<UtilityExmaple, SSDropdownSetting>(7).SyncSelectionIndexRaw];
+        toy.ShadowStrength = hub.GetSetting<UtilityExmaple, SSSliderSetting>(8).SyncFloatValue;
+        toy.Type = _lightType[hub.GetSetting<UtilityExmaple, SSDropdownSetting>(9).SyncSelectionIndexRaw];
         toy.Transform.position = hub.transform.position;
 
         _spawnedLightSources.Add(toy);

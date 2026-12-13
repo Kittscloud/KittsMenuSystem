@@ -19,26 +19,90 @@ namespace KittsMenuSystem.Features.Settings;
 /// <param name="preventInteractionOnGui">Sets <see cref="SSKeybindSetting.PreventInteractionOnGUI"/>, will not work when in settings unless in the menu with the keybind.</param>
 /// <param name="allowSpectatorTrigger">Sets <see cref="SSKeybindSetting.AllowSpectatorTrigger"/></param>
 /// <param name="hint">Hint of <see cref="SSKeybindSetting"/>.</param>
-public class Keybind(int? id, string label, Action<ReferenceHub, bool, SSKeybindSetting> onUsed = null, Action<ReferenceHub, SSKeybindSetting> onPressed = null, KeyCode suggestedKey = KeyCode.None, bool preventInteractionOnGui = true, bool allowSpectatorTrigger = true, string hint = null)
-    : BaseSetting(new SSKeybindSetting(id ?? (label + nameof(Keybind)).GetStableHashCode(), label, suggestedKey, preventInteractionOnGui, allowSpectatorTrigger, hint))
+/// <param name="isVisible">Visibility of the setting.</param>
+public class Keybind(int? id, string label, Action<ReferenceHub, bool, SSKeybindSetting> onUsed = null, Action<ReferenceHub, SSKeybindSetting> onPressed = null, KeyCode suggestedKey = KeyCode.None, bool preventInteractionOnGui = true, bool allowSpectatorTrigger = true, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+    : BaseSetting(new SSKeybindSetting(id ?? (label + nameof(Keybind)).GetStableHashCode(), label, suggestedKey, preventInteractionOnGui, allowSpectatorTrigger, hint), isVisible)
 {
+    /// <summary>
+    /// Initialize new <see cref="Keybind"/> setting with OnUsed callback.
+    /// </summary>
+    /// <remarks>
+    /// Initialize new instance of <see cref="Keybind"/>.
+    /// </remarks>
+    /// <param name="id">Id of <see cref="SSKeybindSetting"/>.</param>
+    /// <param name="label">Label of <see cref="SSKeybindSetting"/>.</param>
+    /// <param name="onUsed">Triggers <see cref="Action"/> when <see cref="Keybind"/> used.</param>
+    /// <param name="suggestedKey">Sets <see cref="SSKeybindSetting.SuggestedKey"/>.</param>
+    /// <param name="preventInteractionOnGui">Sets <see cref="SSKeybindSetting.PreventInteractionOnGUI"/>, will not work when in settings unless in the menu with the keybind.</param>
+    /// <param name="allowSpectatorTrigger">Sets <see cref="SSKeybindSetting.AllowSpectatorTrigger"/></param>
+    /// <param name="hint">Hint of <see cref="SSKeybindSetting"/>.</param>
+    /// <param name="isVisible">Visibility of the setting.</param>
+    public Keybind(int id, string label, Action<ReferenceHub, bool, SSKeybindSetting> onUsed = null, KeyCode suggestedKey = KeyCode.None, bool preventInteractionOnGui = true, bool allowSpectatorTrigger = true, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+        : this(id, label, onUsed, null, suggestedKey, preventInteractionOnGui, allowSpectatorTrigger, hint, isVisible) { }
+
+    /// <summary>
+    /// Initialize new <see cref="Keybind"/> setting with OnPressed callback.
+    /// </summary>
+    /// <remarks>
+    /// Initialize new instance of <see cref="Keybind"/>.
+    /// </remarks>
+    /// <param name="id">Id of <see cref="SSKeybindSetting"/>.</param>
+    /// <param name="label">Label of <see cref="SSKeybindSetting"/>.</param>
+    /// <param name="onPressed">Triggers <see cref="Action"/> when <see cref="Keybind"/> is being pressed.</param>
+    /// <param name="suggestedKey">Sets <see cref="SSKeybindSetting.SuggestedKey"/>.</param>
+    /// <param name="preventInteractionOnGui">Sets <see cref="SSKeybindSetting.PreventInteractionOnGUI"/>, will not work when in settings unless in the menu with the keybind.</param>
+    /// <param name="allowSpectatorTrigger">Sets <see cref="SSKeybindSetting.AllowSpectatorTrigger"/></param>
+    /// <param name="hint">Hint of <see cref="SSKeybindSetting"/>.</param>
+    /// <param name="isVisible">Visibility of the setting.</param>
+    public Keybind(int id, string label, Action<ReferenceHub, SSKeybindSetting> onPressed, KeyCode suggestedKey = KeyCode.None, bool preventInteractionOnGui = true, bool allowSpectatorTrigger = true, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+        : this(id, label, null, onPressed, suggestedKey, preventInteractionOnGui, allowSpectatorTrigger, hint, isVisible) { }
+
     /// <summary>
     /// Initialize new <see cref="Keybind"/> setting (automatic id).
     /// </summary>
-    public Keybind(string label, KeyCode suggestedKey = KeyCode.None, bool preventInteractionOnGui = true, bool allowSpectatorTrigger = true, string hint = null)
-        : this(null, label, null, null, suggestedKey, preventInteractionOnGui, allowSpectatorTrigger, hint) { }
+    /// <remarks>
+    /// Initialize new instance of <see cref="Keybind"/>.
+    /// </remarks>
+    /// <param name="label">Label of <see cref="SSKeybindSetting"/>.</param>
+    /// <param name="suggestedKey">Sets <see cref="SSKeybindSetting.SuggestedKey"/>.</param>
+    /// <param name="preventInteractionOnGui">Sets <see cref="SSKeybindSetting.PreventInteractionOnGUI"/>, will not work when in settings unless in the menu with the keybind.</param>
+    /// <param name="allowSpectatorTrigger">Sets <see cref="SSKeybindSetting.AllowSpectatorTrigger"/></param>
+    /// <param name="hint">Hint of <see cref="SSKeybindSetting"/>.</param>
+    /// <param name="isVisible">Visibility of the setting.</param>
+    public Keybind(string label, KeyCode suggestedKey = KeyCode.None, bool preventInteractionOnGui = true, bool allowSpectatorTrigger = true, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+        : this(null, label, null, null, suggestedKey, preventInteractionOnGui, allowSpectatorTrigger, hint, isVisible) { }
 
     /// <summary>
-    /// Initialize new <see cref="Keybind"/> with OnUsed callback.
+    /// Initialize new <see cref="Keybind"/> setting (automatic id) with OnUsed callback.
     /// </summary>
-    public Keybind(string label, Action<ReferenceHub, bool, SSKeybindSetting> onUsed, KeyCode suggestedKey = KeyCode.None, bool preventInteractionOnGui = true, bool allowSpectatorTrigger = true, string hint = null)
-        : this(null, label, onUsed, null, suggestedKey, preventInteractionOnGui, allowSpectatorTrigger, hint) { }
+    /// <remarks>
+    /// Initialize new instance of <see cref="Keybind"/>.
+    /// </remarks>
+    /// <param name="label">Label of <see cref="SSKeybindSetting"/>.</param>
+    /// <param name="onUsed">Triggers <see cref="Action"/> when <see cref="Keybind"/> used.</param>
+    /// <param name="suggestedKey">Sets <see cref="SSKeybindSetting.SuggestedKey"/>.</param>
+    /// <param name="preventInteractionOnGui">Sets <see cref="SSKeybindSetting.PreventInteractionOnGUI"/>, will not work when in settings unless in the menu with the keybind.</param>
+    /// <param name="allowSpectatorTrigger">Sets <see cref="SSKeybindSetting.AllowSpectatorTrigger"/></param>
+    /// <param name="hint">Hint of <see cref="SSKeybindSetting"/>.</param>
+    /// <param name="isVisible">Visibility of the setting.</param>
+    public Keybind(string label, Action<ReferenceHub, bool, SSKeybindSetting> onUsed, KeyCode suggestedKey = KeyCode.None, bool preventInteractionOnGui = true, bool allowSpectatorTrigger = true, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+        : this(null, label, onUsed, null, suggestedKey, preventInteractionOnGui, allowSpectatorTrigger, hint, isVisible) { }
 
     /// <summary>
-    /// Initialize new <see cref="Keybind"/> with OnPressed callback.
+    /// Initialize new <see cref="Keybind"/> setting (automatic id) with OnPressed callback.
     /// </summary>
-    public Keybind(string label, Action<ReferenceHub, SSKeybindSetting> onPressed, KeyCode suggestedKey = KeyCode.None, bool preventInteractionOnGui = true, bool allowSpectatorTrigger = true, string hint = null)
-        : this(null, label, null, onPressed, suggestedKey, preventInteractionOnGui, allowSpectatorTrigger, hint) { }
+    /// <remarks>
+    /// Initialize new instance of <see cref="Keybind"/>.
+    /// </remarks>
+    /// <param name="label">Label of <see cref="SSKeybindSetting"/>.</param>
+    /// <param name="onPressed">Triggers <see cref="Action"/> when <see cref="Keybind"/> is being pressed.</param>
+    /// <param name="suggestedKey">Sets <see cref="SSKeybindSetting.SuggestedKey"/>.</param>
+    /// <param name="preventInteractionOnGui">Sets <see cref="SSKeybindSetting.PreventInteractionOnGUI"/>, will not work when in settings unless in the menu with the keybind.</param>
+    /// <param name="allowSpectatorTrigger">Sets <see cref="SSKeybindSetting.AllowSpectatorTrigger"/></param>
+    /// <param name="hint">Hint of <see cref="SSKeybindSetting"/>.</param>
+    /// <param name="isVisible">Visibility of the setting.</param>
+    public Keybind(string label, Action<ReferenceHub, SSKeybindSetting> onPressed, KeyCode suggestedKey = KeyCode.None, bool preventInteractionOnGui = true, bool allowSpectatorTrigger = true, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+        : this(null, label, null, onPressed, suggestedKey, preventInteractionOnGui, allowSpectatorTrigger, hint, isVisible) { }
 
     /// <summary>
     /// Method called when used: <br></br>

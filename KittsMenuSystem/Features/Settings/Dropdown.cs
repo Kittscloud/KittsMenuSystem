@@ -17,8 +17,9 @@ namespace KittsMenuSystem.Features.Settings;
 /// <param name="defaultOptionIndex">Sets <see cref="SSDropdownSetting.DefaultOptionIndex"/>.</param>
 /// <param name="entryType">Sets <see cref="SSDropdownSetting.EntryType"/>.</param>
 /// <param name="hint">Hint of <see cref="SSDropdownSetting"/>.</param>
-public class Dropdown(int? id, string label, string[] options, Action<ReferenceHub, int, SSDropdownSetting> onChanged = null, int defaultOptionIndex = 0, SSDropdownSetting.DropdownEntryType entryType = SSDropdownSetting.DropdownEntryType.Regular, string hint = null)
-    : BaseSetting(new SSDropdownSetting(id ?? (label + nameof(Dropdown)).GetStableHashCode(), label, options, defaultOptionIndex, entryType, hint))
+/// <param name="isVisible">Visibility of the setting.</param>
+public class Dropdown(int? id, string label, string[] options, Action<ReferenceHub, int, SSDropdownSetting> onChanged = null, int defaultOptionIndex = 0, SSDropdownSetting.DropdownEntryType entryType = SSDropdownSetting.DropdownEntryType.Regular, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+    : BaseSetting(new SSDropdownSetting(id ?? (label + nameof(Dropdown)).GetStableHashCode(), label, options, defaultOptionIndex, entryType, hint), isVisible)
 {
     /// <summary>
     /// Initialize new <see cref="Dropdown"/> setting (automatic id) with base <see cref="SSDropdownSetting"/> that calls <see cref="Action"/> when changed.
@@ -29,8 +30,9 @@ public class Dropdown(int? id, string label, string[] options, Action<ReferenceH
     /// <param name="defaultOptionIndex">Sets <see cref="SSDropdownSetting.DefaultOptionIndex"/>.</param>
     /// <param name="entryType">Sets <see cref="SSDropdownSetting.EntryType"/>.</param>
     /// <param name="hint">Hint of <see cref="SSDropdownSetting"/>.</param>
-    public Dropdown(string label, string[] options, Action<ReferenceHub, int, SSDropdownSetting> onChanged = null, int defaultOptionIndex = 0, SSDropdownSetting.DropdownEntryType entryType = SSDropdownSetting.DropdownEntryType.Regular, string hint = null)
-        : this(null, label, options, onChanged, defaultOptionIndex, entryType, hint) { }
+    /// <param name="isVisible">Visibility of the setting.</param>
+    public Dropdown(string label, string[] options, Action<ReferenceHub, int, SSDropdownSetting> onChanged = null, int defaultOptionIndex = 0, SSDropdownSetting.DropdownEntryType entryType = SSDropdownSetting.DropdownEntryType.Regular, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+        : this(null, label, options, onChanged, defaultOptionIndex, entryType, hint, isVisible) { }
 
     /// <summary>
     /// Method called when index changed: <br></br>

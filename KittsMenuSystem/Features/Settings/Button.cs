@@ -16,8 +16,9 @@ namespace KittsMenuSystem.Features.Settings;
 /// <param name="onPressed">Triggers <see cref="Action"/> when <see cref="Button"/> pressed.</param>
 /// <param name="holdTimeSeconds">Sets <see cref="SSButton.HoldTimeSeconds"/>.</param>
 /// <param name="hint">Hint of <see cref="SSButton"/>.</param>
-public class Button(int? id, string label, string buttonText, Action<ReferenceHub, SSButton> onPressed = null, float? holdTimeSeconds = null, string hint = null)
-    : BaseSetting(new SSButton(id ?? (label + nameof(Button)).GetStableHashCode(), label, buttonText, holdTimeSeconds, hint))
+/// <param name="isVisible">Visibility of the setting.</param>
+public class Button(int? id, string label, string buttonText, Action<ReferenceHub, SSButton> onPressed = null, float? holdTimeSeconds = null, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+    : BaseSetting(new SSButton(id ?? (label + nameof(Button)).GetStableHashCode(), label, buttonText, holdTimeSeconds, hint), isVisible)
 {
     /// <summary>
     /// Initialize new <see cref="Button"/> setting (automatic id) with base <see cref="SSButton"/> that calls <see cref="Action"/> when pressed.
@@ -27,8 +28,9 @@ public class Button(int? id, string label, string buttonText, Action<ReferenceHu
     /// <param name="onPressed">Triggers <see cref="Action"/> when <see cref="Button"/> pressed.</param>
     /// <param name="holdTimeSeconds">Sets <see cref="SSButton.HoldTimeSeconds"/>.</param>
     /// <param name="hint">Hint of <see cref="SSButton"/>.</param>
-    public Button(string label, string buttonText, Action<ReferenceHub, SSButton> onPressed, float? holdTimeSeconds = null, string hint = null)
-        : this(null, label, buttonText, onPressed, holdTimeSeconds, hint) { }
+    /// <param name="isVisible">Visibility of the setting.</param>
+    public Button(string label, string buttonText, Action<ReferenceHub, SSButton> onPressed, float? holdTimeSeconds = null, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+        : this(null, label, buttonText, onPressed, holdTimeSeconds, hint, isVisible) { }
 
     /// <summary>
     /// Method called when pressed: <br></br>

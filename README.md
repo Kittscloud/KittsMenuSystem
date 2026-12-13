@@ -116,32 +116,37 @@ public class Test : Menu
 | `Settings(ReferenceHub)`    | `List<BaseSettings>` | Override to provide hub-specific basesettings.                           |
 | `OnOpen(ReferenceHub)`      | `void`               | Called when a player opens the menu.                                     |
 | `OnClose(ReferenceHub)`     | `void`               | Called when a player closes the menu.                                    |
+| `OnRegistered()`            | `void`               | Called when the menu is registered.                                      |
+| `AddedSettings`             | `List<AddedSetting>` | Additional settings to insert relative to existing settings.             |
 | `ReloadFor(ReferenceHub)`   | `void`               | Reloads this menu for a specific player.                                 |
 | `ReloadForAll()`            | `void`               | Reloads this menu for all players.                                       |
-| `OnRegistered()`            | `void`               | Called when the menu is registered.                                      |
 
 ### MenuManager Class
-| Parameter / Method                                                | Type / Return Type                             | Description                                                              |
-|-------------------------------------------------------------------|------------------------------------------------|--------------------------------------------------------------------------|
-| `SyncedMenus`                                                     | `IReadOnlyDictionary<ReferenceHub, Menu>`      | Currently loaded menu for each player.                                   |
-| `ResgisteredMenus`                                                | `IReadOnlyList<Menu>`                          | All menus registered in the system.                                      |
-| `Pinned`                                                          | `IReadOnlyDictionary<Assembly, List<TextArea>` | All pinned content registered by assemblies.                             |
-| `RegisterAllMenus()`                                              | `void`                                         | Registers all menus in the calling assembly.                             |
-| `Register(Menu)`                                                  | `void`                                         | Registers a specific menu instance. Throws exception if invalid.         |
-| `Unregister(Menu)`                                                | `void`                                         | Unregisters a menu and removes it from all players.                      |
-| `UnregisterAllMenus()`                                            | `void`                                         | Unregisters all menus.                                                   |
-| `GetCurrentMenu(ReferenceHub)`                                    | `Menu`                                         | Returns the menu the player currently has open.                          |
-| `DeleteFromMenuSync(ReferenceHub)`                                | `void`                                         | Removes the player from `MenuSync` when leaving.                         |
-| `RegisterTopPinnedSettings(List<BaseSetting>)`                    | `void`                                         | Register list of `BaseSettings` displayed on the top of all `Menus`.     |
-| `UnregisterTopPinnedSettings()`                                   | `void`                                         | Remove top pinnedsettings  from `Assembly.GetCallingAssembly`.           |
-| `RegisterBottomPinnedSettings(List<BaseSetting>)`                 | `void`                                         | Register list of `BaseSettings` displayed on the bomttom of all `Menus`. |
-| `UnregisterBottomPinnedSettings()`                                | `void`                                         | Remove bottom pinned settings from  `Assembly.GetCallingAssembly`.       |
-| `GetSetting<TMenu, TSetting>(ReferenceHub, int)`                  | `TSetting`                                     | Gets a `BaseSetting` by Id for a `ReferenceHub` from `TMenu`.            |
-| `TryGetSetting<TMenu, TSetting>(ReferenceHub, int, out TSetting)` | `bool`                                         | Trys to get a `BaseSetting` by Id for a `ReferenceHub` from `TMenu`.     |
-| `GetCurrentMenu(ReferenceHub)`                                    | `Menu`                                         | Gets the `ReferenceHub's` loaded `Menu`.                                 |
-| `GetMenu(Type)`                                                   | `Menu`                                         | Returns a menu instance by type.                                         |
-| `ReloadCurrentMenu(ReferenceHub)`                                 | `void`                                         | Reloads the current menu for a player.                                   |
-| `ReloadAll()`                                                     | `void`                                         | Reloads current menu for all players.                                    |
+| Parameter / Method                                                | Type / Return Type                                | Description                                                              |
+|-------------------------------------------------------------------|---------------------------------------------------|--------------------------------------------------------------------------|
+| `SyncedMenus`                                                     | `IReadOnlyDictionary<ReferenceHub, Menu>`         | Currently loaded menu for each player.                                   |
+| `ResgisteredMenus`                                                | `IReadOnlyList<Menu>`                             | All menus registered in the system.                                      |
+| `PinnedTopSettings`                                               | `IReadOnlyDictionary<Assembly, List<BaseSetting>` | Contains `Assembly` with their top pinned settings.                      |
+| `PinnedBottomSettings`                                            | `IReadOnlyDictionary<Assembly, List<BaseSetting>` | Contains `Assembly` with their bottom pinned settings.                   |
+| `RegisterAllMenus()`                                              | `void`                                            | Registers all menus in the calling assembly.                             |
+| `Register(Menu)`                                                  | `void`                                            | Registers a specific menu instance. Throws exception if invalid.         |
+| `Unregister(Menu)`                                                | `void`                                            | Unregisters a menu and removes it from all players.                      |
+| `UnregisterAllMenus()`                                            | `void`                                            | Unregisters all menus.                                                   |
+| `GetCurrentMenu(ReferenceHub)`                                    | `Menu`                                            | Returns the menu the player currently has open.                          |
+| `DeleteFromMenuSync(ReferenceHub)`                                | `void`                                            | Removes the player from `MenuSync` when leaving.                         |
+| `RegisterTopPinnedSettings(List<BaseSetting>)`                    | `void`                                            | Register list of `BaseSettings` displayed on the top of all `Menus`.     |
+| `UnregisterTopPinnedSettings()`                                   | `void`                                            | Remove top pinnedsettings  from `Assembly.GetCallingAssembly`.           |
+| `RegisterBottomPinnedSettings(List<BaseSetting>)`                 | `void`                                            | Register list of `BaseSettings` displayed on the bomttom of all `Menus`. |
+| `UnregisterBottomPinnedSettings()`                                | `void`                                            | Remove bottom pinned settings from  `Assembly.GetCallingAssembly`.       |
+| `GoBack(ReferenceHub)`                                            | `void`                                            | Returns to the previously loaded `Menu`.                                 |
+| `ClearMenuHistory(ReferenceHub)`                                  | `void`                                            | Clears the menu navigation history for the `ReferenceHub`.               |
+| `LoadMenu(ReferenceHub, Menu, int, bool)`                         | `void`                                            | Load `Menu` for `ReferenceHub`. Null loads main menu.                    |
+| `GetSetting<TMenu, TSetting>(ReferenceHub, int)`                  | `TSetting`                                        | Gets a `BaseSetting` by Id for a `ReferenceHub` from `TMenu`.            |
+| `TryGetSetting<TMenu, TSetting>(ReferenceHub, int, out TSetting)` | `bool`                                            | Trys to get a `BaseSetting` by Id for a `ReferenceHub` from `TMenu`.     |
+| `GetCurrentMenu(ReferenceHub)`                                    | `Menu`                                            | Gets the `ReferenceHub's` loaded `Menu`.                                 |
+| `GetMenu(Type)`                                                   | `Menu`                                            | Returns a menu instance by type.                                         |
+| `ReloadCurrentMenu(ReferenceHub)`                                 | `void`                                            | Reloads the current menu for a player.                                   |
+| `ReloadAll()`                                                     | `void`                                            | Reloads current menu for all players.                                    |
 
 You can look at the [`Examples`](https://github.com/Kittscloud/KittsMenuSystem/tree/main/KittsMenuSystem/Examples) folder to get a better idea of how `Menus` and `Settings` are implemented.
 

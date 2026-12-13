@@ -18,7 +18,7 @@ internal class MenuEvents : CustomEventsHandler
     }
 
     public override void OnPlayerLeft(PlayerLeftEventArgs ev) =>
-        ev.Player.ReferenceHub.DeleteFromSyncedMenus();
+        ev.Player.ReferenceHub.DeleteFromMenuManager();
 
     public override void OnPlayerGroupChanged(PlayerGroupChangedEventArgs ev) =>
         ev.Player.ReferenceHub.ReloadCurrentMenu();
@@ -30,6 +30,10 @@ internal class MenuEvents : CustomEventsHandler
         try
         {
             Menu menu = hub.GetCurrentMenu();
+
+            Dictionary<int, bool?> previousVisibility = menu
+                .GetSettings(hub)
+                .ToDictionary(s => s.SettingId, s => s.IsVisible(hub));
 
             BaseSetting target = menu.GetSettings(hub).FirstOrDefault(b => b.SettingId == ss.SettingId);
 
@@ -74,6 +78,16 @@ internal class MenuEvents : CustomEventsHandler
                 // Restore hash
                 ss.SettingId += menu.Hash;
             }
+
+            bool visibilityChanged = menu
+                .GetSettings(hub)
+                .Any(s =>
+                    previousVisibility.TryGetValue(s.SettingId, out bool? previous) &&
+                    previous != s.IsVisible(hub)
+                );
+
+            if (visibilityChanged)
+                hub.ReloadCurrentMenu();
 
             Log.Debug("EventHandler.OnSettingReceived", $"Successfully handled input for {hub.nicknameSync.DisplayName}: {ss.SettingId} ({ss.GetType().Name})");
         }

@@ -33,7 +33,7 @@ public static class MenuManager
     public static IReadOnlyDictionary<Assembly, List<BaseSetting>> PinnedTopSettings => _pinnedTopSettings;
 
     /// <summary>
-    /// Contains <see cref="Assembly"/> with their top pinned settings.
+    /// Contains <see cref="Assembly"/> with their bottom pinned settings.
     /// </summary>
     public static IReadOnlyDictionary<Assembly, List<BaseSetting>> PinnedBottomSettings => _pinnedBottomSettings;
 
@@ -80,7 +80,10 @@ public static class MenuManager
                     (t != typeof(MainExample) || KittsMenuSystem.Config.EnableExamples))
                 .Select(t => Activator.CreateInstance(t) as Menu)];
 
-            IEnumerable<Menu> orderedMenus = allMenus.OrderBy(m => m.ParentMenu == null ? 0 : 1).ThenBy(m => m.Id);
+            IEnumerable<Menu> orderedMenus = allMenus
+                .OrderBy(m => m.ParentMenu == null ? 0 : 1)
+                .ThenBy(m => m.Id)
+                .Where(m => m.AutoRegister);
 
             int successCount = 0;
 
@@ -184,10 +187,11 @@ public static class MenuManager
     /// Used when player has left server.
     /// </summary>
     /// <param name="hub">The target <see cref="ReferenceHub"/>.</param>
-    internal static void DeleteFromSyncedMenus(this ReferenceHub hub)
+    internal static void DeleteFromMenuManager(this ReferenceHub hub)
     {
         hub.GetCurrentMenu()?.OnClose(hub);
         _syncedMenus.Remove(hub);
+        _menuHistory.Remove(hub);
     }
 
     /// <summary>
@@ -213,7 +217,37 @@ public static class MenuManager
     public static void UnregisterBottomPinnedSettings() => _pinnedBottomSettings.Remove(Assembly.GetCallingAssembly());
     #endregion
 
-    #region Loading Menu
+    #region Menu Loading
+    private static readonly Dictionary<ReferenceHub, Stack<Menu>> _menuHistory = [];
+
+    /// <summary>
+    /// Returns to the previously loaded <see cref="Menu"/>.
+    /// </summary>
+    /// <param name="hub">Target <see cref="ReferenceHub"/>.</param>
+    public static void GoBack(this ReferenceHub hub)
+    {
+        if (!_menuHistory.TryGetValue(hub, out Stack<Menu> history))
+            return;
+
+        Menu menu = history.Pop();
+
+        while (menu != null)
+        {
+            if (menu.CheckAccess(hub))
+            {
+                hub.LoadMenu(menu, addToHistory: false);
+                return;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Clears the menu navigation history for the <see cref="ReferenceHub"/>.
+    /// </summary>
+    /// <param name="hub">Target <see cref="ReferenceHub"/>.</param>
+    public static void ClearMenuHistory(this ReferenceHub hub) =>
+        _menuHistory.Remove(hub);
+
     /// <summary>
     /// Load <see cref="Menu"/> for <see cref="ReferenceHub"/>.
     /// Null loads main menu.
@@ -224,10 +258,9 @@ public static class MenuManager
     /// <param name="hub">Target <see cref="ReferenceHub"/>.</param>
     /// <param name="menu">Target <see cref="Menu"/>.</param>
     /// <param name="versionOverride">Version of the menu.</param>
-    public static void LoadMenu(this ReferenceHub hub, Menu menu, int? versionOverride = null)
+    /// <param name="addToHistory">Whether to add the current menu to navigation history.</param>
+    public static void LoadMenu(this ReferenceHub hub, Menu menu, int? versionOverride = null, bool addToHistory = true)
     {
-        hub.GetCurrentMenu()?.OnClose(hub);
-
         if (menu == null)
         {
             List<Menu> mainMenus = [.. _registeredMenus.Where(m => m.CheckAccess(hub) && m.ParentMenu == null)];
@@ -248,6 +281,24 @@ public static class MenuManager
         {
             Log.Warn("MenuManager.LoadMenu", $"{hub.nicknameSync.DisplayName} tried loading {menu.Name} without access");
             return;
+        }
+
+        Menu currentMenu = hub.GetCurrentMenu();
+
+        if (currentMenu == menu)
+            return;
+
+        if (currentMenu != null)
+        {
+            currentMenu.OnClose(hub);
+
+            if (addToHistory)
+            {
+                if (!_menuHistory.TryGetValue(hub, out Stack<Menu> history))
+                    _menuHistory[hub] = history = [];
+
+                history.Push(currentMenu);
+            }
         }
 
         List<BaseSetting> settings = menu.GetSettings(hub, true, true);

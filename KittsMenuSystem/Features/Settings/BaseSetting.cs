@@ -1,10 +1,13 @@
-﻿using System;
+﻿using Mirror;
+using System;
 using UserSettings.ServerSpecific;
 
 namespace KittsMenuSystem.Features.Settings;
 
-public abstract class BaseSetting(ServerSpecificSettingBase @base)
+public abstract class BaseSetting(ServerSpecificSettingBase @base, Func<ReferenceHub, bool?> isVisible)
 {
+    public BaseSetting(ServerSpecificSettingBase @base) : this(@base, null) { }
+
     /// <summary>
     /// Base instance sent to client.
     /// </summary>
@@ -18,6 +21,11 @@ public abstract class BaseSetting(ServerSpecificSettingBase @base)
         get => Base.SettingId;
         set => Base.SettingId = value;
     }
+
+    /// <summary>
+    /// Condition for if the setting should the setting be shown.
+    /// </summary>
+    public Func<ReferenceHub, bool?> IsVisible { get; set; } = isVisible;
 
     /// <summary>
     /// Shortcut to underlying <see cref="ServerSpecificSettingBase.Label"/>.
@@ -50,4 +58,11 @@ public abstract class BaseSetting(ServerSpecificSettingBase @base)
     /// </summary>
     public void UpdateHintDescription(string newHintDescription, bool applyOverride = true, Func<ReferenceHub, bool> receiveFilter = null) =>
         Base.SendHintUpdate(newHintDescription, applyOverride, receiveFilter);
+
+    /// <summary>
+    /// Shortcut to underlying <see cref="ServerSpecificSettingBase.SendUpdate(Func{ReferenceHub, bool}, Action{NetworkWriter}, bool, string, string)"/>.
+    /// Updates base by default.
+    /// </summary>
+    public void Update(Func<ReferenceHub, bool> receiveFilter = null, Action<NetworkWriter> writeDerived = null, bool updateBase = true, string newLabel = null, string newHintDescription = null) =>
+        Base.SendUpdate(receiveFilter, writeDerived, updateBase, newLabel, newHintDescription);
 }

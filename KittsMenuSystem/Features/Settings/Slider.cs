@@ -20,12 +20,16 @@ namespace KittsMenuSystem.Features.Settings;
 /// <param name="valueToStringFormat">Sets <see cref="SSSliderSetting.ValueToStringFormat"/>.</param>
 /// <param name="finalDisplayFormat">Sets <see cref="SSSliderSetting.FinalDisplayFormat"/>..</param>
 /// <param name="hint">Hint of <see cref="SSSliderSetting"/>.</param>
-public class Slider(int? id, string label, float minValue, float maxValue, Action<ReferenceHub, float, SSSliderSetting> onChanged = null, float defaultValue = 0, bool integer = false, string valueToStringFormat = "0.##", string finalDisplayFormat = "{0}", string hint = null)
-    : BaseSetting(new SSSliderSetting(id ?? (label + nameof(Slider)).GetStableHashCode(), label, minValue, maxValue, defaultValue, integer, valueToStringFormat, finalDisplayFormat, hint))
+/// <param name="isVisible">Visibility of the setting.</param>
+public class Slider(int? id, string label, float minValue, float maxValue, Action<ReferenceHub, float, SSSliderSetting> onChanged = null, float defaultValue = 0, bool integer = false, string valueToStringFormat = "0.##", string finalDisplayFormat = "{0}", string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+    : BaseSetting(new SSSliderSetting(id ?? (label + nameof(Slider)).GetStableHashCode(), label, minValue, maxValue, defaultValue, integer, valueToStringFormat, finalDisplayFormat, hint), isVisible)
 {
     /// <summary>
     /// Initialize new <see cref="Slider"/> setting (automatic id) with base <see cref="SSSliderSetting"/> that calls <see cref="Action"/> when changed.
     /// </summary>
+    /// <remarks>
+    /// Initialize new instance of <see cref="Slider"/>.
+    /// </remarks>
     /// <param name="label">Label of <see cref="SSSliderSetting"/></param>
     /// <param name="minValue">Sets <see cref="SSSliderSetting.MinValue"/>.</param>
     /// <param name="maxValue">Sets <see cref="SSSliderSetting.MaxValue"/>.</param>
@@ -35,8 +39,9 @@ public class Slider(int? id, string label, float minValue, float maxValue, Actio
     /// <param name="valueToStringFormat">Sets <see cref="SSSliderSetting.ValueToStringFormat"/>.</param>
     /// <param name="finalDisplayFormat">Sets <see cref="SSSliderSetting.FinalDisplayFormat"/>..</param>
     /// <param name="hint">Hint of <see cref="SSSliderSetting"/>.</param>
-    public Slider(string label, float minValue, float maxValue, Action<ReferenceHub, float, SSSliderSetting> onChanged = null, float defaultValue = 0, bool integer = false, string valueToStringFormat = "0.##", string finalDisplayFormat = "{0}", string hint = null)
-        : this(null, label, minValue, maxValue, onChanged, defaultValue, integer, valueToStringFormat, finalDisplayFormat, hint) { }
+    /// <param name="isVisible">Visibility of the setting.</param>
+    public Slider(string label, float minValue, float maxValue, Action<ReferenceHub, float, SSSliderSetting> onChanged = null, float defaultValue = 0, bool integer = false, string valueToStringFormat = "0.##", string finalDisplayFormat = "{0}", string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+        : this(null, label, minValue, maxValue, onChanged, defaultValue, integer, valueToStringFormat, finalDisplayFormat, hint, isVisible) { }
 
     /// <summary>
     /// Method called when value changed: <br></br>

@@ -25,12 +25,15 @@
 		<Title>Kitts Menu System</Title>
 		<Description>KittsMenuSystem is a framework that adds a complete ServerSpecific menu system for SCP Secret Laboratory using LabAPI.</Description>
 		<Authors>Kittscloud</Authors>
-		<Version>0.5.4</Version>
+		<Version>0.6.0-beta1</Version>
+		<FileVersion>0.6.0-beta1</FileVersion>
+		<PackageVersion>0.6.0-beta1</PackageVersion>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE</PackageLicenseFile>
 		<PackageTags>menu-system;server-settings;server-configuration;custom-settings;game-server;SCP-SL;plugin;server-management;admin-tools;configuration;server-specific-settings;player-settings;gameplay-settings;plugin-framework;settings-menu;server-customization</PackageTags>
 		<RepositoryUrl>https://github.com/Kittscloud/KittsMenuSystem</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/Kittscloud/KittsMenuSystem</PackageProjectUrl>
 		<Copyright>Copyright © Kittscloud 2026</Copyright>
 	</PropertyGroup>
 
@@ -54,17 +57,16 @@
     <ItemGroup>
 		<PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
 		<PackageReference Include="Lib.Harmony" Version="2.4.3" />
-		<!-- <PackageReference Include="Northwood.LabAPI" Version="1.2.0" /> -->
+		<PackageReference Include="Northwood.LabAPI" Version="2.0.0-beta.2" />
 		<PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
     </ItemGroup>
 
     <!-- References -->
     <ItemGroup>
 		<Reference Include="Northwood.SCPSL" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\Northwood.SCPSL.dll" Publicize="true" />
-		<Reference Include="LabApi" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\LabApi.dll" />
 		<Reference Include="Mirror" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\Mirror.dll" />
-		<Reference Include="Unity.TextMeshPro" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\Unity.TextMeshPro.dll" />
 		<Reference Include="UnityEngine.CoreModule" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\UnityEngine.CoreModule.dll" />
+		<Reference Include="Unity.TextMeshPro" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\Unity.TextMeshPro.dll" />
     </ItemGroup>
 
 </Project>

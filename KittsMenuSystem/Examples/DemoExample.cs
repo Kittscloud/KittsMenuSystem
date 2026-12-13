@@ -1,5 +1,6 @@
 using KittsMenuSystem.Features.Menus;
 using KittsMenuSystem.Features.Settings;
+using PlayerRoles;
 using System;
 using System.Collections.Generic;
 using UserSettings.ServerSpecific;
@@ -35,7 +36,11 @@ internal class DemoExample : Menu
         new Keybind("Another KeybindSetting", hint: "Allows checking if the player is currently holding the action key."),
         new Dropdown("Another DropdownSetting", _options, hint: "Stores an integer value between 0 and the length of options minus 1."),
         new Dropdown("Another Scrollable DropdownSetting", _options, entryType: SSDropdownSetting.DropdownEntryType.Scrollable),
-        new Button("Another Button", "Press me! (again)", (_, _) => { }, hint: "Triggers an event whenever it is pressed.")
+        new Button("Another Button", "Press me! (again)", (_, _) => { }, hint: "Triggers an event whenever it is pressed."),
+        new TextBox("You are spectator", isVisible: (h) => !h.IsAlive()),
+        new Button("Go to Previous Menu", "Go", (h, _) => h.GoBack()),
+        new ABButton(1, "Parent TwoButtonsSetting", "Option A", "Option B", hint: "This setting parents the dependent slider."),
+        new Slider("Dependent Slider", 0.0f, 1f, hint: "This slider depends on the option selected above.", isVisible: (h) => h.GetSetting<DemoExample, SSTwoButtonsSetting>(1).SyncIsB == true),
     ];
 
     public override string Name { get; } = "Demo Example";

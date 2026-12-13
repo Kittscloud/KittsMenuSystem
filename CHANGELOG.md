@@ -1,7 +1,14 @@
 # KittsMenuSystem Changelog
 
-## Version 0.5.4
-- Updated `Dependencies` - Updated to the latest dependencies.
+## Version 0.6.0-beta1
+- Updated `Dependencies` - Updated to the pre-release dependencies.
+- Added `IsVisible` - Added visibility control for individual settings, defaults to `true`.
+- Added `GoBack` function - Goes back to the player's previously loaded menu.
+- Added `ClearMenuHistory` function - Clears a player's menu history.
+- Added `Update` function - Added a function that updates the setting.
+- Added `AutoRegister` - Condition for if menu should register automatically on server launch.
+- Updated `OnSettingReceived` fucntion - Auto reloads menus to update settings when visibility changes.
+- Updated `Keybind` setting - Added more overrides.
 
 ## Version 0.5.3
 - Updated `Dependencies` - Updated to the latest dependencies.
@@ -27,8 +34,6 @@
 - Added `Slider.MaxValue` - Get or set the underlying `SSSliderSetting.MaxValue`.
 - Added `Slider.Integer` - Get or set the underlying `SSSliderSetting.Integer`.
 - Added `Slider.ValueToStringFormat` - Get or set the underlying `SSSliderSetting.ValueToStringFormat`.
-- Added `Slider.FinalDisplayFormat` - Get or set the underlying `SSSliderSetting.FinalDisplayFormat`.
-- Added `Slider.FinalDisplayFormat` - Get or set the underlying `SSSliderSetting.FinalDisplayFormat`.
 - Added `TextArea.Content` - Same as `BaseSetting.Label` but made to match naming.
 - Added `TextBox.Placeholder` - Get or set the underlying `SSPlaintextSetting.Placeholder`.
 - Added `TextBox.CharacterLimit` - Get or set the underlying `SSPlaintextSetting.CharacterLimit`.
@@ -48,7 +53,7 @@
 - Added `UpdatePlaceholder` function - Updates the `TextBox.Placeholder`.
 - Added `UpdateCharacterLimit` function - Updates the `TextBox.CharacterLimit`.
 - Added `UpdateContentType` function - Updates the `TextBox.ContentType`.
-- Added `Menu.AddedSettings` - Can now add settings to the end of `Menus` from outside the `Menu`.
+- Added `Menu.AddedSettings` - Can now add settings to `Menus` from outside the `Menu`.
 - Updated `.csproj` - Updated some dependencies.
 - Updated `Keybind` setting  - Includes actions for `OnUsed` and `OnPressed` with `OnPressed` triggering only on press.
 - Updated `UtilityExmaple` - Removed the use of `_addedSettings`, added `versionOverride` section, added an `AddedSettings` section.
@@ -59,7 +64,7 @@
 - Updated `ReloadFor` function - Added `versionOverride` to override the version of the `Menu`.
 - Updated `ReloadForAll` function - Added `versionOverride` to override the version of the `Menu`.
 - Updated `GlobalMenu` - Removed setting duplication and filtered to keybind settings only.
-- Updated `SettingIds` - If no `SettingId` is set, a random integer will be used no matter that label and setting type.
+- Updated `SettingIds` - If no `SettingId` is set, a random integer will be used no matter the label and setting type.
 - Removed `SetValidId` function - Removed function from all settings.
 
 ## Version 0.4.5
@@ -109,7 +114,6 @@
 - Removed `SyncCache` - No longer needed.
 - Removed `SetDefinedSettings` patch - No longer needed.
 - Removed `GetDefinedSettings` patch - No longer needed.
-- Removed `SendToPlayer` patch - No longer needed.
 - Removed `SendToPlayer` patch - No longer needed.
 - Removed `PlaintextLimit` patch function - No longer needed.
 

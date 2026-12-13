@@ -17,8 +17,9 @@ namespace KittsMenuSystem.Features.Settings;
 /// <param name="onChanged">Tiggers <see cref="Action"/> when <see cref="ABButton"/> changes.</param>
 /// <param name="defaultIsB">Sets <see cref="SSTwoButtonsSetting.DefaultIsB"/>.</param>
 /// <param name="hint">Hint of <see cref="SSTwoButtonsSetting"/>.</param>
-public class ABButton(int? id, string label, string optionA, string optionB, Action<ReferenceHub, bool, SSTwoButtonsSetting> onChanged = null, bool defaultIsB = false, string hint = null)
-    : BaseSetting(new SSTwoButtonsSetting(id ?? (label + nameof(ABButton)).GetStableHashCode(), label, optionA, optionB, defaultIsB, hint))
+/// <param name="isVisible">Visibility of the setting.</param>
+public class ABButton(int? id, string label, string optionA, string optionB, Action<ReferenceHub, bool, SSTwoButtonsSetting> onChanged = null, bool defaultIsB = false, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+    : BaseSetting(new SSTwoButtonsSetting(id ?? (label + nameof(ABButton)).GetStableHashCode(), label, optionA, optionB, defaultIsB, hint), isVisible)
 {
     /// <summary>
     /// Initialize new <see cref="ABButton"/> setting (automatic id) with base <see cref="SSTwoButtonsSetting"/> that calls <see cref="Action"/> when changed.
@@ -29,8 +30,9 @@ public class ABButton(int? id, string label, string optionA, string optionB, Act
     /// <param name="onChanged">Tiggers <see cref="Action"/> when <see cref="ABButton"/> changes.</param>
     /// <param name="defaultIsB">Sets <see cref="SSTwoButtonsSetting.DefaultIsB"/>.</param>
     /// <param name="hint">Hint of <see cref="SSTwoButtonsSetting"/>.</param>
-    public ABButton(string label, string optionA, string optionB, Action<ReferenceHub, bool, SSTwoButtonsSetting> onChanged = null, bool defaultIsB = false, string hint = null)
-        : this(null, label, optionA, optionB, onChanged, defaultIsB, hint) { }
+    /// <param name="isVisible">Visibility of the setting.</param>
+    public ABButton(string label, string optionA, string optionB, Action<ReferenceHub, bool, SSTwoButtonsSetting> onChanged = null, bool defaultIsB = false, string hint = null, Func<ReferenceHub, bool?> isVisible = null)
+        : this(null, label, optionA, optionB, onChanged, defaultIsB, hint, isVisible) { }
 
     /// <summary>
     /// Method called when selected button changed: <br></br>

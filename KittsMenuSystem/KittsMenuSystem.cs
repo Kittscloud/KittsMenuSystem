@@ -7,6 +7,7 @@ using LabApi.Loader;
 using LabApi.Loader.Features.Plugins;
 using LabApi.Loader.Features.Plugins.Enums;
 using System;
+using System.Reflection;
 using UserSettings.ServerSpecific;
 
 namespace KittsMenuSystem;
@@ -20,8 +21,8 @@ public class KittsMenuSystem : Plugin
     public override string Description { get; } = "";
     public override LoadPriority Priority { get; } = LoadPriority.Lowest;
 
-    public override Version Version { get; } = new Version(0, 5, 4);
-    public override Version RequiredApiVersion { get; } = new Version(LabApiProperties.CompiledVersion);
+    public override Version Version { get; } = new("0.6.0-beta1");
+    public override Version RequiredApiVersion { get; } = new(LabApiProperties.CompiledVersion);
 
     public static Config Config { get; set; }
     private bool _errorLoadingConfig = false;

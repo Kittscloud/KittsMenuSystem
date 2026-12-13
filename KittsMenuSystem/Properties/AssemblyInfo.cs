@@ -26,6 +26,6 @@ using System.Runtime.InteropServices;
 //      Major Version
 //      Minor Version
 //      Fix Version
+//      Pre-Release Version
 //
-[assembly: AssemblyVersion("0.5.4")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyInformationalVersion("0.6.0-beta1")]
