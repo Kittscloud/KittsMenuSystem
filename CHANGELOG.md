@@ -1,12 +1,12 @@
 # KittsMenuSystem Changelog
 
 ## Version 0.6.0-beta1
-- Updated `Dependencies` - Updated to the pre-release dependencies.
 - Added `IsVisible` - Added visibility control for individual settings, defaults to `true`.
 - Added `GoBack` function - Goes back to the player's previously loaded menu.
 - Added `ClearMenuHistory` function - Clears a player's menu history.
 - Added `Update` function - Added a function that updates the setting.
 - Added `AutoRegister` - Condition for if menu should register automatically on server launch.
+- Updated `Dependencies` - Updated to the pre-release dependencies.
 - Updated `OnSettingReceived` fucntion - Auto reloads menus to update settings when visibility changes.
 - Updated `Keybind` setting - Added more overrides.
 
